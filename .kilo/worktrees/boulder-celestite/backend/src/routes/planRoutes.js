@@ -1,0 +1,18 @@
+import { Router } from "express";
+import { protect, authorize } from "../middleware/auth.js";
+import * as plan from "../controllers/planController.js";
+const router = Router();
+router.use(protect);
+router.get("/", plan.listPlans);
+router.post("/", plan.createPlan);
+router.patch("/:id/cancel", plan.cancelPlan);
+router.patch("/:id", plan.updatePlan);
+router.delete("/:id", plan.deletePlan);
+export const bookingRoutes = Router();
+bookingRoutes.use(protect);
+bookingRoutes.get("/", plan.listBookings);
+bookingRoutes.get("/track/:trackingId", plan.trackBooking);
+bookingRoutes.post("/", plan.createBooking);
+bookingRoutes.patch("/:id/cancel", plan.cancelBooking);
+bookingRoutes.patch("/:id", authorize("admin"), plan.updateBooking);
+export default router;
